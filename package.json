@@ -1,0 +1,48 @@
+{
+  "name": "product-demo-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Make narrated product demo and walkthrough videos from real app screenshots: capture, voice, music, Remotion build, captions and mastering.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preflight": "zsh capture/preflight.sh",
+    "sample-app": "node examples/sample-app/serve.mjs",
+    "dev": "remotion studio",
+    "new-demo": "node scripts/new-demo.mts",
+    "transcribe": "node --env-file-if-exists=.env.local scripts/transcribe.mts",
+    "voices": "node --env-file-if-exists=.env.local scripts/voices.mts",
+    "voiceover": "node --env-file-if-exists=.env.local scripts/voiceover.mts",
+    "stt-check": "node --env-file-if-exists=.env.local scripts/stt-check.mts",
+    "score": "node --env-file-if-exists=.env.local scripts/score.mts",
+    "sfx": "node --env-file-if-exists=.env.local scripts/sfx.mts",
+    "gaps": "node scripts/gaps.mts",
+    "stills": "node scripts/stills.mts",
+    "render": "node scripts/render.mts",
+    "master": "node scripts/master.mts",
+    "pace": "node scripts/pace.mts",
+    "capture": "node capture/run.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "2.75.0",
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/google-fonts": "4.0.540",
+    "@remotion/media": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "@types/react": "19.3.0",
+    "pg": "^8.11.3",
+    "playwright": "1.60.0",
+    "typescript": "7.0.2"
+  }
+}

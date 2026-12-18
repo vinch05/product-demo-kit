@@ -1,0 +1,14 @@
+node_modules
+out
+stills
+.env
+.env.local
+.DS_Store
+capture/sessions
+capture/shots
+capture/marks.json
+capture/*.txt
+assets/voice-raw
+assets/music-raw
+assets/sfx-raw
+plans/_reference

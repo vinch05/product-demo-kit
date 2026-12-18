@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Acme Books</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="env-banner">Sandbox environment: changes here do not affect live data.</div>
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><span class="mark">A</span> Acme Books</div>
+    <nav>
+      <a href="#/dashboard" data-nav="dashboard">▦ Dashboard</a>
+      <a href="#/reports" data-nav="reports">▤ Reports <em>NEW</em></a>
+      <a href="#/clients" data-nav="clients">☺ Clients</a>
+      <a href="#/invoices" data-nav="invoices">≡ Invoices</a>
+      <a href="#/settings" data-nav="settings">⚙ Settings</a>
+    </nav>
+    <div class="side-foot">Jordan Lee<br /><small>Owner · Acme Studio</small></div>
+  </aside>
+  <main>
+    <header class="top"><h1 id="title">Dashboard</h1><div class="search">Search clients and reports…</div><div class="avatar">JL</div></header>
+    <section id="view"></section>
+  </main>
+</div>
+<div id="modal"></div>
+<button class="chat-bubble">?</button>
+<script src="app.js"></script>
+</body>
+</html>

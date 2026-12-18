@@ -1,0 +1,11 @@
+{
+  "out": "public/demos/sample-reports/music.wav",
+  "seed": 2048,
+  "styles": ["modern corporate product demo underscore", "calm confident", "soft felt piano", "warm synth pads", "light plucked arpeggio", "gentle muted percussion", "92 bpm", "clean professional mix", "sits under voiceover"],
+  "avoid": ["epic", "dramatic", "heavy drums", "busy melody", "loud lead synth", "cinematic hits"],
+  "sections": [
+    {"name": "open", "ms": 10000, "styles": ["sparse piano motif", "soft pad swell", "optimistic"]},
+    {"name": "walkthrough", "ms": 32000, "styles": ["steady minimal groove", "light pulse", "unobtrusive"]},
+    {"name": "outro", "ms": 12000, "styles": ["resolve", "piano motif returns", "gentle ending", "fade out"]}
+  ]
+}

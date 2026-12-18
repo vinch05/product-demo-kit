@@ -1,0 +1,14 @@
+{
+  "out": "public/demos/__SLUG__/music.wav",
+  "seed": 4127,
+  "styles": ["modern corporate product demo underscore", "calm confident fintech", "soft felt piano", "warm synth pads", "light plucked arpeggio", "gentle muted percussion", "92 bpm", "clean professional mix", "sits under voiceover"],
+  "avoid": ["epic", "dramatic", "dubstep", "heavy drums", "distorted guitar", "busy melody", "loud lead synth", "cinematic hits"],
+  "sections": [
+    {"name": "open", "ms": 18000, "styles": ["sparse piano motif", "soft pad swell", "optimistic"]},
+    {"name": "benefits", "ms": 52000, "styles": ["light pulse enters", "plucked arpeggio", "steady and positive"]},
+    {"name": "walkthrough a", "ms": 70000, "styles": ["steady minimal groove", "low energy", "unobtrusive"], "avoid": ["melody changes", "drops"]},
+    {"name": "walkthrough b", "ms": 70000, "styles": ["steady minimal groove", "slight warmth", "unobtrusive"], "avoid": ["drops"]},
+    {"name": "insight", "ms": 50000, "styles": ["subtle lift", "brighter pads", "confident"]},
+    {"name": "outro", "ms": 22000, "styles": ["resolve", "piano motif returns", "gentle ending", "fade out"]}
+  ]
+}
