@@ -43,6 +43,47 @@ npm run score -- plans/<slug>/score.json
   - soft pops at 0.25 on slide items
   - dings at about 0.18 on payoffs (Submitted, Ready)
 
+## Credit cost
+
+These figures were measured on an ElevenLabs pay-as-you-go account in December 2026, using the account's usage stats. Other plans count credits differently, so after your first sample, check your own numbers with the command below.
+
+### Per demo
+
+| | Sample Reports (this repo): 40 s, 8 lines | A 4-minute feature walkthrough: 38 lines |
+|---|---|---|
+| Voice (`eleven_multilingual_v2`) | 108 (494 characters) | 812 (3,693 characters) |
+| Music (`music_v1`) | 371 (54 s track) | 1,937 (4.7-minute track) |
+| Word timings and pronunciation check (speech-to-text) | 8 | about 80 |
+| **One full pass** | **about 490** | **about 2,830** |
+| Sound effects (`npm run sfx`, once per repo) | 18 for the 4 in `public/sfx/` | reused, so 0 |
+| Transcribing an old video (`npm run transcribe`, optional) | none | about 36 for a 4-minute video |
+
+One full pass costs **about 700 credits per minute of finished video**, and music is about two-thirds of that. Budget about twice that for a first demo, to allow for retakes.
+
+### Rates
+
+| Step | Cost | Billed on |
+|---|---|---|
+| Voice | about 0.22 credits per character, which is about 230 per minute of narration | the script text, for every cue generated |
+| Music | about 6.9 credits per second, which is about 410 per minute | the full track length, including the extra 30 s |
+| Speech-to-text | about 9 credits per minute of audio, per pass | `voiceover` re-aligns every cue on each run; `stt-check` and `transcribe` are one pass each |
+| Sound effects | about 4–5 credits per short effect | each effect generated |
+
+### Keeping it down
+
+- Lock the script before generating the voice, and sample one cue first with `--only=intro` (about 15 credits).
+- `voiceover`, `score` and `sfx` cache their raw MP3s in `assets/`, so a rerun without `--force` costs only the re-alignment. Re-voicing one line with `--only=<cue>` costs 10–40 credits.
+- Music is the big cost, and every new take costs the whole track again. Lock the video's length and check the plan with `npm run score -- <plan> --dry` before composing.
+- Keep the music's extra length at about 30 s; every extra minute costs about 410 credits.
+
+### Check your balance
+
+```bash
+node --env-file=.env.local -e "fetch('https://api.elevenlabs.io/v1/user/subscription',{headers:{'xi-api-key':process.env.ELEVENLABS_API_KEY}}).then(r=>r.json()).then(s=>console.log(s.tier, s.character_count, '/', s.character_limit))"
+```
+
+This prints the plan, the credits used this period and the period's limit. The ElevenLabs dashboard's usage page shows the same numbers broken down by product.
+
 ## Master
 
 `npm run render -- --demo=<slug>` masters automatically: −14 LUFS, true peak −1.5 dBTP. To master another file, use `npm run master -- <file.mp4>`.

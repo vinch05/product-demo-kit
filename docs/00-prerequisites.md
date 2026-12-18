@@ -37,7 +37,7 @@ Copy `.env.example` to `.env.local`. It's git-ignored, so never commit it.
 
 | Key | Needed for | Where to get it |
 |---|---|---|
-| `ELEVENLABS_API_KEY` | **Required.** Voice, alignment, speech-to-text, music, sound effects | elevenlabs.io → Settings → API Keys. Your plan needs text-to-speech, speech-to-text (`scribe_v1`), forced alignment, Music (`music_v1`) and Sound Effects. A 4-minute demo uses about 4,500 characters of speech and one music track. |
+| `ELEVENLABS_API_KEY` | **Required.** Voice, alignment, speech-to-text, music, sound effects | elevenlabs.io → Settings → API Keys. Your plan needs text-to-speech, speech-to-text (`scribe_v1`), forced alignment, Music (`music_v1`) and Sound Effects. One full pass costs about 700 credits per minute of video, about 2,800 for a 4-minute demo; see [Credit cost](06-audio.md#credit-cost). |
 | `APP_URL` | Capturing | The URL of the app under test. The bundled sample app runs at `http://localhost:4173`. |
 | `CAPTURE_EMAIL`, `CAPTURE_PASSWORD`, `LOGIN_*` | Apps with a login | A **test** account. The selectors tell `capture/login.mjs` how to fill your login form. |
 | `CAPTURE_HIDE_SELECTORS`, `CAPTURE_HIDE_TEXT` | Hiding test-only UI | CSS selectors or text patterns for sandbox banners, dev overlays and chat widgets |
