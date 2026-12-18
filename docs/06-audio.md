@@ -47,6 +47,8 @@ npm run score -- plans/<slug>/score.json
 
 These figures were measured on an ElevenLabs pay-as-you-go account in December 2026, using the account's usage stats. Other plans count credits differently, so after your first sample, check your own numbers with the command below.
 
+The dollar figures use the list prices on [elevenlabs.io/pricing/api](https://elevenlabs.io/pricing/api) in December 2026. They match the credits on this account at about $0.00036 per credit, or about 2,750 credits per dollar. Prices change, so check that page before you budget.
+
 ### Per demo
 
 | | Sample Reports (this repo): 40 s, 8 lines | A 4-minute feature walkthrough: 38 lines |
@@ -55,19 +57,20 @@ These figures were measured on an ElevenLabs pay-as-you-go account in December 2
 | Music (`music_v1`) | 371 (54 s track) | 1,937 (4.7-minute track) |
 | Word timings and pronunciation check (speech-to-text) | 8 | about 80 |
 | **One full pass** | **about 490** | **about 2,830** |
+| **In dollars, at list prices** | **about $0.18** | **about $1.02** |
 | Sound effects (`npm run sfx`, once per repo) | 18 for the 4 in `public/sfx/` | reused, so 0 |
 | Transcribing an old video (`npm run transcribe`, optional) | none | about 36 for a 4-minute video |
 
-One full pass costs **about 700 credits per minute of finished video**, and music is about two-thirds of that. Budget about twice that for a first demo, to allow for retakes.
+One full pass costs **about 700 credits, or about $0.25, per minute of finished video**, and music is about two-thirds of that. Budget about twice that for a first demo, to allow for retakes.
 
 ### Rates
 
-| Step | Cost | Billed on |
-|---|---|---|
-| Voice | about 0.22 credits per character, which is about 230 per minute of narration | the script text, for every cue generated |
-| Music | about 6.9 credits per second, which is about 410 per minute | the full track length, including the extra 30 s |
-| Speech-to-text | about 9 credits per minute of audio, per pass | `voiceover` re-aligns every cue on each run; `stt-check` and `transcribe` are one pass each |
-| Sound effects | about 4–5 credits per short effect | each effect generated |
+| Step | Credits | List price | Billed on |
+|---|---|---|---|
+| Voice | about 0.22 per character, which is about 230 per minute of narration | $0.08 per 1,000 characters | the script text, for every cue generated |
+| Music | about 6.9 per second, which is about 410 per minute | $0.15 per minute | the full track length, including the extra 30 s |
+| Speech-to-text | about 9 per minute of audio, per pass | $0.20 per hour | `voiceover` re-aligns every cue on each run; `stt-check` and `transcribe` are one pass each |
+| Sound effects | about 4–5 per short effect | $0.12 per minute | each effect generated |
 
 ### Keeping it down
 

@@ -45,7 +45,7 @@ npm run render -- --demo=sample-reports
 | ffmpeg | Bundled with Remotion: `npx remotion ffmpeg` |
 | Chromium for capture | `npx playwright install chromium` |
 | Headless Chrome for render | `npx remotion browser ensure`, or it downloads on the first render |
-| **ElevenLabs API key** | Text-to-speech, forced alignment, speech-to-text, Music and Sound Effects. About 700 credits per minute of finished video ([Credit cost](docs/06-audio.md#credit-cost)) |
+| **ElevenLabs API key** | Text-to-speech, forced alignment, speech-to-text, Music and Sound Effects. About 700 credits, or $0.25, per minute of finished video ([Credit cost](docs/06-audio.md#credit-cost)) |
 | A test environment of your app | Test accounts and test data only; payments in test mode |
 
 Details: [docs/00-prerequisites.md](docs/00-prerequisites.md).
