@@ -33,6 +33,8 @@ npm run score -- plans/<slug>/score.json
 - Sections are 3–120 s each.
 - The output is levelled to −20 LUFS in `public/demos/<slug>/music.wav`.
 
+`npm run loudness -- <file.wav>` prints a track's level every half second and marks the drops.
+
 ## Mix (`DemoShell` in the kit)
 
 - **Voice:** volume 1.6 (`voiceVolume`).

@@ -39,10 +39,24 @@ Copy `.env.example` to `.env.local`. It's git-ignored, so never commit it.
 |---|---|---|
 | `ELEVENLABS_API_KEY` | **Required.** Voice, alignment, speech-to-text, music, sound effects | elevenlabs.io → Settings → API Keys. Your plan needs text-to-speech, speech-to-text (`scribe_v1`), forced alignment, Music (`music_v1`) and Sound Effects. One full pass costs about 700 credits (about $0.25) per minute of video, or about 2,800 credits ($1) for a 4-minute demo; see [Credit cost](06-audio.md#credit-cost). |
 | `APP_URL` | Capturing | The URL of the app under test. The bundled sample app runs at `http://localhost:4173`. |
-| `CAPTURE_EMAIL`, `CAPTURE_PASSWORD`, `LOGIN_*` | Apps with a login | A **test** account. The selectors tell `capture/login.mjs` how to fill your login form. |
-| `CAPTURE_HIDE_SELECTORS`, `CAPTURE_HIDE_TEXT` | Hiding test-only UI | CSS selectors or text patterns for sandbox banners, dev overlays and chat widgets |
-| `DATABASE_URL` | Optional | A **test** database, for read-only lookups (`capture/query.mjs`) |
-| `ALLOW_TEST_ADMIN`, `SUPABASE_*`, `INVITE_LINK_TEMPLATE` | Optional | Supabase test environments only. Mints sessions or builds invite links without sending email. Off unless `ALLOW_TEST_ADMIN=yes`. |
+| `CAPTURE_EMAIL`, `CAPTURE_PASSWORD` | Apps with a login | A **test** account |
+
+### Optional settings
+
+Add these to `.env.local` only when you need them.
+
+| Key | Default | Purpose |
+|---|---|---|
+| `LOGIN_PATH` | `/login` | Login page |
+| `LOGIN_EMAIL_SELECTOR`, `LOGIN_PASSWORD_SELECTOR`, `LOGIN_SUBMIT_SELECTOR` | `input[type=email]`, `input[type=password]`, `button[type=submit]` | How `capture/login.mjs` fills your login form |
+| `LOGIN_SUCCESS_URL` | any page outside `LOGIN_PATH` | Regex for the page you land on after signing in, for example `/dashboard` |
+| `CAPTURE_HIDE_SELECTORS` | `nextjs-portal,.tsqd-open-btn-container` | CSS selectors to hide in every screenshot, comma-separated: sandbox banners, dev overlays, chat widgets |
+| `CAPTURE_HIDE_TEXT` | none | Hide short elements whose text matches these regexes, separated by `\|` |
+| `CAPTURE_VIEWPORT_HEIGHT` | `900` | Browser height while capturing |
+| `DATABASE_URL` | none | A **test** database, for read-only lookups (`capture/query.mjs`) |
+| `ALLOW_TEST_ADMIN` | `no` | Set to `yes` to allow the Supabase adapters. Test environments only. |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | none | Used by the adapters to mint sessions or build invite links without sending email |
+| `INVITE_LINK_TEMPLATE` | `/signup?token={token}&otp={otp}&email={email}&name={first_name}&last_name={last_name}` | Your app's signup link |
 
 Payment flows should use the provider's test mode (for example Stripe's test card `4242 4242 4242 4242`).
 

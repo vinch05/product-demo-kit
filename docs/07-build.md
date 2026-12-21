@@ -1,6 +1,6 @@
 # 7. Build in Remotion
 
-Each demo is a folder in `src/demos/<slug>/` built on the kit in `src/kit/`. `npm run new-demo` scaffolds a working three-scene version (title, one walkthrough scene, end card) to grow from.
+Each demo is a folder in `src/demos/<slug>/` built on the kit in `src/kit/`. `npm run new-demo` scaffolds the full [pattern](pattern.md) to grow from: title, benefits, steps, two walkthrough chapters, recap and end card.
 
 ## Per-demo files
 
@@ -57,7 +57,8 @@ All coordinates are in the 1600×876 CSS space of a cropped screenshot, and fram
 
 ## Slides (title, benefits, steps, recap, end)
 
-- Place content on the navy stage in white cards. Each item appears on its spoken word: `pop(f, L(cue, word))`.
+- Start from the kit's `TitleSlide`, `BenefitsSlide`, `StepsSlide` and `RecapSlide`. Each takes the frame its items appear on, so pass `L(cue, word)`. `PhoneOverlay` is for a step that happens on a phone.
+- For custom slides, place content on the navy stage in white cards. Each item appears on its spoken word: `pop(f, L(cue, word))`.
 - Make the active item lift, glow, pulse or wiggle; fill progress lines as steps are named.
 - Recap tiles show a thumbnail of the real screen for each chapter, plus "where to find it" (a crop of a screen JPG positioned on a focus point).
 - The end card shows the logo, the feature name and where to start in the app.

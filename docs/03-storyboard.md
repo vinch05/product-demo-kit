@@ -2,6 +2,8 @@
 
 Write the storyboard before capturing anything. It decides which app states you need, and some states take real setup (an active add-on, a client invited, a request signed). Save it as `plans/<slug>/storyboard.md` (`npm run new-demo` creates it from [../templates/storyboard.md](../templates/storyboard.md)). The filled reference is [../examples/sample-reports/storyboard.md](../examples/sample-reports/storyboard.md).
 
+Start from [pattern.md](pattern.md): the scene order, lengths and pacing to follow.
+
 ## Process
 
 1. **List the outcome and the path.** Write the one-sentence outcome (from intake), then the click path in the real app, from the entry point to the payoff. Walk the app or read the routes to confirm every step exists.

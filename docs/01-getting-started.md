@@ -48,7 +48,7 @@ This creates:
 | `src/demos/my-feature/plan.ts` | Composition id, scene order, leads, tails, gaps, spelled numbers |
 | `src/demos/my-feature/timeline.ts` | Word-synced frames and captions (from the kit) |
 | `src/demos/my-feature/brand.ts` | Logo, chapters, roles, screens folder |
-| `src/demos/my-feature/scenes.tsx`, `Demo.tsx` | Scenes and the composition |
+| `src/demos/my-feature/scenes.tsx`, `Demo.tsx` | Scenes and the composition, following [pattern.md](pattern.md) |
 | `public/demos/my-feature/{screens,voice,brand}/` | Captured screens, voice WAVs plus `words.json`, logos |
 
 Then follow the workflow:
@@ -62,6 +62,8 @@ Then follow the workflow:
 7. QA and render: [08-qa-and-delivery.md](08-qa-and-delivery.md).
 
 Register the demo in `src/demos/index.ts` (`new-demo` prints the lines) only **after** `npm run voiceover` has written its `words.json`. Until then its timeline has no timings, and registering it would break the Studio.
+
+For a demo that must stay off GitHub, see [Private demos](pattern.md#private-demos).
 
 ## Commands
 

@@ -16,14 +16,14 @@ It's built on [Remotion](https://www.remotion.dev), [Playwright](https://playwri
 
 | Folder | Contents |
 |---|---|
-| `src/kit/` | Reusable Remotion components:<br>• `Screen`: browser frame with camera, cursor, click ripples, highlight rings, blur masks and a breadcrumb<br>• `Header`: chapter tracker, role pill and chapter toast<br>• `Captions`, `Stage`, `Tag`, `Icon`<br>• `DemoShell`: crossfades, voice, sound effects and ducked music<br>• `createTimeline`: word-synced frames and captions |
+| `src/kit/` | Reusable Remotion components:<br>• `Screen`: browser frame with camera, cursor, click ripples, highlight rings, blur masks and a breadcrumb<br>• `Header`: chapter tracker, role pill and chapter toast<br>• `TitleSlide`, `BenefitsSlide`, `StepsSlide`, `RecapSlide`, `PhoneOverlay`: animated explainer slides<br>• `Captions`, `Stage`, `Tag`, `Icon`<br>• `DemoShell`: crossfades, voice, sound effects and ducked music<br>• `createTimeline`: word-synced frames and captions |
 | `scripts/` | Voiceover (generate, trim, level, align), speech-to-text check, voice list, old-video transcription, music, sound effects, pacing gaps, stills, render and master, pace report, new-demo scaffold |
 | `capture/` | Playwright capture harness, login helper, test-UI hiding, vendor-branding hider, crop, read-only DB lookup, optional Supabase test adapters, preflight |
 | `templates/` | Demo scaffold, storyboard, music plan |
 | `examples/` | A small sample app ("Acme Books") and its finished example demo |
 | `docs/` | The full guide, from prerequisites to delivery |
-| `.claude/skills/product-demo-video/` | A Claude Code skill that runs the whole workflow |
-| `public/sfx/` | Click, soft pop, whoosh and ding, generated with ElevenLabs for this repo |
+| `.claude/skills/` | Claude Code skills: two that run a whole video and ten for single parts ([list](#claude-code-skills)) |
+| `public/sfx/` | Click, soft pop, whoosh, ding, impact and riser, generated with ElevenLabs for this repo |
 
 ## Quick start
 
@@ -52,16 +52,15 @@ Details: [docs/00-prerequisites.md](docs/00-prerequisites.md).
 
 ## Keys
 
-All keys go in `.env.local`, which is git-ignored. [`.env.example`](.env.example) lists every one:
+All keys go in `.env.local`, which is git-ignored:
 
 | Key | Required | Purpose |
 |---|---|---|
 | `ELEVENLABS_API_KEY` | yes | Voice, word timings, pronunciation check, music, sound effects |
 | `APP_URL` | yes | The app to capture. The sample app runs at `http://localhost:4173`. |
-| `CAPTURE_EMAIL`, `CAPTURE_PASSWORD`, `LOGIN_*` | if your app has a login | Test account and login form selectors |
-| `CAPTURE_HIDE_SELECTORS`, `CAPTURE_HIDE_TEXT` | optional | Hide sandbox banners, dev overlays and chat widgets in every screenshot |
-| `DATABASE_URL` | optional | Read-only lookups in a test database |
-| `ALLOW_TEST_ADMIN`, `SUPABASE_*` | optional | Supabase test-environment adapters (off by default) |
+| `CAPTURE_EMAIL`, `CAPTURE_PASSWORD` | if your app has a login | A test account |
+
+Login selectors, hiding test banners, database lookups and Supabase adapters are [optional settings](docs/00-prerequisites.md#optional-settings).
 
 ## Workflow
 
@@ -76,6 +75,40 @@ All keys go in `.env.local`, which is git-ignored. [`.env.example`](.env.example
 | 6. Voice, music, sound effects | [docs/06-audio.md](docs/06-audio.md) |
 | 7. Build in Remotion | [docs/07-build.md](docs/07-build.md) |
 | 8. QA, pacing, delivery | [docs/08-qa-and-delivery.md](docs/08-qa-and-delivery.md) |
+
+Every new demo starts from the same proven structure: [docs/pattern.md](docs/pattern.md).
+
+## Short videos
+
+Make a 12–15 second clip, or a 30–60 second one with a narrator, for Slack or socials, in landscape and phone sizes, from the same screenshots:
+
+```bash
+npm run short -- new my-short "My Feature" --screens=my-feature
+npm run short -- stills my-short      # preview every beat in both sizes
+npm run voiceover -- --short=my-short  # optional narrator, for a 30–60 s version
+npm run short -- render my-short      # out/shorts/my-short-wide.mp4 and my-short-phone.mp4
+```
+
+In Claude Code, ask for a short and the [short-form-video](.claude/skills/short-form-video/SKILL.md) skill runs the whole process. Example: [src/shorts/sample-reports.ts](src/shorts/sample-reports.ts). The research behind it: [docs/short-form.md](docs/short-form.md).
+
+## Claude Code skills
+
+Ask for a video, or for help with one part of it. Claude picks the matching skill.
+
+| Skill | Use it for |
+|---|---|
+| [product-demo-video](.claude/skills/product-demo-video/SKILL.md) | A full walkthrough, start to finish |
+| [short-form-video](.claude/skills/short-form-video/SKILL.md) | A promo in landscape and phone sizes, start to finish |
+| [video-storyboard](.claude/skills/video-storyboard/SKILL.md) | The message, story and beats |
+| [video-script](.claude/skills/video-script/SKILL.md) | Narration, on-screen text and post copy |
+| [video-screenshots](.claude/skills/video-screenshots/SKILL.md) | Capturing, cropping and blurring app screens |
+| [video-layout](.claude/skills/video-layout/SKILL.md) | Filling the frame, balance and safe areas |
+| [video-animation](.claude/skills/video-animation/SKILL.md) | Camera, cuts, cursor and highlights |
+| [video-pacing](.claude/skills/video-pacing/SKILL.md) | Beat lengths and syncing to the voice and music |
+| [video-voice](.claude/skills/video-voice/SKILL.md) | The narrator, takes and word timings |
+| [video-music](.claude/skills/video-music/SKILL.md) | Composing and lining up the drop |
+| [video-sound](.claude/skills/video-sound/SKILL.md) | Sound effects and their levels |
+| [video-review](.claude/skills/video-review/SKILL.md) | Final checks, rendering and delivery |
 
 ## Principles
 

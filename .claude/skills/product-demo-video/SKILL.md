@@ -19,6 +19,14 @@ Use this repo's kit and scripts. The guides live in `docs/` at the repo root; re
 | 7. Build | `docs/07-build.md` | Scenes wired to word timings; the demo registered in `src/demos/index.ts` |
 | 8. QA and render | `docs/08-qa-and-delivery.md` | `npm run stills`, `gaps`, `render` |
 
+Go deeper on one part with its own skill: `video-storyboard`, `video-script`, `video-screenshots`, `video-voice`, `video-music`, `video-sound`, `video-pacing`, `video-animation`, `video-review`. Where a skill gives separate numbers for shorts and demos, use the demo ones. For a change to an existing demo, go straight to the skill it concerns, then review and render.
+
+## Pattern
+
+Follow `docs/pattern.md` for structure, scene lengths and pacing, unless the user asks for something different.
+
+If `src/demos/local.ts` exists, it lists private baseline demos that were finished and approved. Before the storyboard, read the baseline's `plans/<slug>/storyboard.md`; before building, read its `scenes.tsx` and `plan.ts`. Copy its structure, timing and visual treatment, never its content, screenshots or names. Never commit or publish anything from a private demo.
+
 ## Rules
 
 1. **Real app screens** for everything the viewer will do; never mock up app UI. Animated slides only for the title, "what it does", steps overview, recap and end card, and keep those lively.
