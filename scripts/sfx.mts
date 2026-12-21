@@ -7,6 +7,8 @@ const EFFECTS = [
   {name: 'soft', seconds: 0.5, text: 'Gentle soft UI pop, bubbly and light, short notification tick'},
   {name: 'whoosh', seconds: 1, text: 'Smooth subtle air whoosh transition, soft and quick, modern product video'},
   {name: 'ding', seconds: 1.2, text: 'Bright friendly success chime, single soft bell ding, clean'},
+  {name: 'impact', seconds: 1.5, text: 'Deep cinematic bass impact hit, tight punch with a short clean tail, modern product trailer'},
+  {name: 'riser', seconds: 2, text: 'Short smooth synth riser building tension upward, ends abruptly at the peak, modern product trailer'},
 ];
 
 const force = process.argv.includes('--force');

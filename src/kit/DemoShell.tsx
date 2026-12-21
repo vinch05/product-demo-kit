@@ -12,6 +12,8 @@ export const SFX = {
   soft: 'sfx/soft.wav',
   whoosh: 'sfx/whoosh.wav',
   ding: 'sfx/ding.wav',
+  impact: 'sfx/impact.wav',
+  riser: 'sfx/riser.wav',
 } as const;
 
 const Crossfade: FC<{duration: number; overlap: number; first: boolean; last: boolean; children: ReactNode}> = ({duration, overlap, first, last, children}) => {

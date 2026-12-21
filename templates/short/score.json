@@ -1,0 +1,11 @@
+{
+  "out": "public/shorts/__SLUG__.wav",
+  "seed": 120,
+  "styles": ["upbeat modern tech product promo", "confident and exciting", "layered punchy electronic drums", "bright melodic synth hook", "driving bassline", "120 bpm", "full clean professional mix"],
+  "avoid": ["slow intro", "fade in", "minimal", "sparse", "cinematic trailer", "dubstep", "distorted guitar", "sad", "ambient"],
+  "sections": [
+    {"name": "tension", "ms": 3000, "styles": ["filtered synth pulse", "short riser into the drop"]},
+    {"name": "drop", "ms": 14000, "styles": ["full beat drops immediately", "claps", "driving bassline", "catchy bright synth melody", "full arrangement"]},
+    {"name": "end", "ms": 5000, "styles": ["biggest moment", "full drums and melody", "clean final hit"]}
+  ]
+}

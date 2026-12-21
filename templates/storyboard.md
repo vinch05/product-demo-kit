@@ -10,24 +10,24 @@
 
 | # | Tracker label | Role | Chapter title (toast) |
 |---|---|---|---|
-| 1 | <Activate> | Advisor | <Activate the add-on> |
+| 1 | <Open> | <Admin> | <Open the feature> |
 | … | | | |
 
 ## Bookend slides (animated)
 
 | Scene | Cues | Content | Animation on word |
 |---|---|---|---|
-| Title | intro, intro2 | Logo, NEW FEATURE pill, title, one-line promise, tilted product shot | logo → pill → title → subtitle |
-| What it does | firm + 3 benefit cues | 3 cards (icon, title, one line), callout | each card pops on its first word, the active card lifts |
-| N steps | steps, step1–N | Circles on a progress line, who does each step | each step lights on "One/Two/…" |
-| Recap | recap, close | One tile per chapter with a real-screen thumbnail and "where to find it" | each tile pops on its word |
-| End card | — | Logo, feature name, "where to start" line | fade in after the last word |
+| Title (`TitleSlide`) | intro, promise | Logo, NEW FEATURE pill, title, one-line promise, tilted product shot | logo → pill → title → subtitle |
+| What it does (`BenefitsSlide`) | what + 3 benefit cues | 3 cards (icon, title, one line), optional alert bar | each card pops on its first word, the active card lifts |
+| N steps (`StepsSlide`) | steps, step1–N | Circles on a progress line, who does each step | each step lights on "One/Two/…" |
+| Recap (`RecapSlide`) | recap, close | One tile per chapter with a real-screen thumbnail and "where to find it" | each tile pops on its word |
+| End card (`RecapSlide` `end`) | — | Logo, feature name, "where to start" line | fade in after the last word |
 
 ## Beats (walkthrough)
 
 | Cue id | Narration | Screen (shot id) | Breadcrumb | Action (on word) | Highlight + label (on word) | Camera | Type |
 |---|---|---|---|---|---|---|---|
-| dash | "We start on…" | dashboard | Dashboard | click IRS Transcripts (on "Transcripts") | nav item: "IRS Transcripts" (on "menu") | zoom to the nav | capture |
+| dash | "We start on…" | dashboard | Dashboard | click <Feature> (on "<Feature>") | nav item: "<Feature>" (on "menu") | zoom to the nav | capture |
 | … | | | | | | | capture / illustration |
 
 ## Capture list (in order: each state before the action that destroys it)
@@ -41,7 +41,7 @@
 
 | Step | Why | Plan |
 |---|---|---|
-| <Form 8821 signing> | <needs a real phone identity check> | <illustration labelled "Illustration"> |
+| <ID verification> | <needs a real phone identity check> | <illustration labelled "Illustration"> |
 
 ## Open questions for the user
 

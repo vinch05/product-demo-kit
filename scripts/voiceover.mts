@@ -4,12 +4,35 @@ import {createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, writ
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {dirname} from 'node:path';
+import type {Short} from '../src/kit/short-plan.ts';
 
 const demo = process.argv.find((a) => a.startsWith('--demo='))?.slice('--demo='.length);
-if (!demo) throw new Error('usage: npm run voiceover -- --demo=<slug> [--only=<cue>] [--force] [--dry]');
-const {ALL_CUES, ALIGN_WORDS, MODEL_ID, PAUSE_MAX = 0.4, SPEED, VOICE_ID, VOICE_SETTINGS, voiceFile} = await import(`../src/demos/${demo}/narration.ts`);
+const shortSlug = process.argv.find((a) => a.startsWith('--short='))?.slice('--short='.length);
+if (!demo && !shortSlug) throw new Error('usage: npm run voiceover -- --demo=<slug>|--short=<slug> [--only=<cue>] [--force] [--dry]');
 
-const RAW_DIR = `assets/voice-raw/${demo}`;
+// Reads a short's narration in the shape a demo's narration.ts exports.
+const shortNarration = async (slug: string) => {
+  const spec = [`src/shorts/${slug}.ts`, `src/shorts/private/${slug}.ts`].find((f) => existsSync(f));
+  if (!spec) throw new Error(`no short at src/shorts/${slug}.ts`);
+  const {short} = (await import(`../${spec}`)) as {short: Short};
+  const {voice} = short;
+  if (!voice) throw new Error(`${spec} has no voice; add voice: {files, words}`);
+  return {
+    ALL_CUES: short.beats.flatMap((beat) => (beat.say ? [beat.say] : [])),
+    ALIGN_WORDS: true,
+    MODEL_ID: 'eleven_multilingual_v2',
+    PAUSE_MAX: voice.pauseMax ?? 0.45,
+    SPEED: voice.speed ?? 1,
+    VOICE_ID: voice.id ?? 'cjVigY5qzO86Huf0OWal',
+    VOICE_SETTINGS: voice.settings ?? {stability: 0.42, similarityBoost: 0.8, style: 0.35, useSpeakerBoost: true},
+    voiceFile: (id: string) => `${voice.files}/${id}.wav`,
+    WORDS_FILE: spec.replace(/\.ts$/, '.words.ts'),
+  };
+};
+
+const {ALL_CUES, ALIGN_WORDS, MODEL_ID, PAUSE_MAX = 0.4, SPEED, VOICE_ID, VOICE_SETTINGS, voiceFile, WORDS_FILE} = shortSlug ? await shortNarration(shortSlug) : await import(`../src/demos/${demo}/narration.ts`);
+
+const RAW_DIR = `assets/voice-raw/${shortSlug ? `shorts-${shortSlug}` : demo}`;
 const PAD = 0.08;
 const VOICE_LUFS = -22;
 const VOICE_PEAK = -1.5;
@@ -106,7 +129,7 @@ if (ALIGN_WORDS && !dry) {
     const result = await client.forcedAlignment.create({file: new Blob([readFileSync(out)], {type: 'audio/wav'}), text: cue.text});
     words[cue.id] = result.words.filter((w) => w.text.trim() !== '').map((w) => ({text: w.text.trim(), start: Number(w.start.toFixed(3)), end: Number(w.end.toFixed(3))}));
   }
-  const file = `${dirname(cues[0].out)}/words.json`;
-  writeFileSync(file, `${JSON.stringify(words, null, 1)}\n`);
+  const file = WORDS_FILE ?? `${dirname(cues[0].out)}/words.json`;
+  writeFileSync(file, WORDS_FILE ? `export const words: Record<string, {text: string; start: number; end: number}[]> = ${JSON.stringify(words)};\n` : `${JSON.stringify(words, null, 1)}\n`);
   console.log(`aligned ${Object.keys(words).length} cues into ${file}`);
 }

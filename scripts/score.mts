@@ -1,7 +1,7 @@
 import {ElevenLabsClient} from '@elevenlabs/elevenlabs-js';
 import {spawnSync} from 'node:child_process';
 import {createWriteStream, existsSync, mkdirSync, readFileSync} from 'node:fs';
-import {basename, dirname} from 'node:path';
+import {dirname, relative} from 'node:path';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 
@@ -25,7 +25,7 @@ for (const s of plan.sections) {
 console.log(`total ${(at / 1000).toFixed(1)} s → ${plan.out}`);
 if (dry) process.exit(0);
 
-const raw = `assets/music-raw/${basename(dirname(planPath))}.mp3`;
+const raw = `assets/music-raw/${relative('plans', dirname(planPath)).replaceAll('/', '-')}.mp3`;
 mkdirSync(dirname(raw), {recursive: true});
 mkdirSync(dirname(plan.out), {recursive: true});
 

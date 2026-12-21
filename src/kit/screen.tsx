@@ -38,13 +38,13 @@ const pointAt = (points: Point[], f: number) => {
   return pos;
 };
 
-const Pointer: FC<{press: number; scale: number}> = ({press, scale}) => (
+export const Pointer: FC<{press: number; scale: number}> = ({press, scale}) => (
   <svg width={34} height={34} viewBox="0 0 24 24" style={{position: 'absolute', left: 0, top: 0, transform: `scale(${scale * (1 - press * 0.18)})`, transformOrigin: '2px 1px', filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.35))'}}>
     <path d="M2 1 L2 19 L7 14.6 L10.2 21.6 L13.6 20 L10.4 13.2 L17 13 Z" fill="#ffffff" stroke="#0f1b2d" strokeWidth={1.5} strokeLinejoin="round" />
   </svg>
 );
 
-const RingBox: FC<{ring: Ring; f: number; z: number}> = ({ring, f, z}) => {
+export const RingBox: FC<{ring: Ring; f: number; z: number}> = ({ring, f, z}) => {
   const [x, y, w, h] = ring.r;
   const inP = pop(f, ring.from);
   const outP = interpolate(f, [ring.to - 8, ring.to], [1, 0], clamp);
@@ -79,6 +79,14 @@ const RingBox: FC<{ring: Ring; f: number; z: number}> = ({ring, f, z}) => {
     </div>
   );
 };
+
+// Hides private text by painting a blurred copy of the screenshot over each area.
+export const Blurs: FC<{src: string; areas?: readonly Rect[]}> = ({src, areas = []}) =>
+  areas.map(([x, y, w, h], i) => (
+    <div key={i} style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 5, overflow: 'hidden', background: '#e8edf4'}}>
+      <Img src={src} style={{position: 'absolute', left: -x, top: -y, width: SW, height: SH, maxWidth: 'none', filter: 'blur(9px)'}} />
+    </div>
+  ));
 
 export type ScreenProps = {
   shots: Shot[];
@@ -127,9 +135,7 @@ export const Screen: FC<ScreenProps> = ({shots, cam = [], cursor = [], rings = [
             return (
               <div key={`${shot.src}-${i}`} style={{position: 'absolute', inset: 0, opacity: o}}>
                 <Img src={staticFile(`${dir}/${shot.src}.jpg`)} style={{width: SW, height: SH, display: 'block'}} />
-                {(blurs[shot.src] ?? []).map(([bx, by, bw, bh], j) => (
-                  <div key={j} style={{position: 'absolute', left: bx, top: by, width: bw, height: bh, borderRadius: 5, backdropFilter: 'blur(7px)', WebkitBackdropFilter: 'blur(7px)', background: 'rgba(200,210,225,0.22)'}} />
-                ))}
+                <Blurs src={staticFile(`${dir}/${shot.src}.jpg`)} areas={blurs[shot.src]} />
               </div>
             );
           })}

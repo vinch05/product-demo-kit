@@ -24,9 +24,9 @@ writeFileSync(`plans/${slug}/score.json`, fill(readFileSync('templates/score.jso
 console.log(`Created src/demos/${slug}, public/demos/${slug} and plans/${slug}.
 
 Next:
-  1. Fill plans/${slug}/storyboard.md and show it to the user.
+  1. Read docs/pattern.md, fill plans/${slug}/storyboard.md and show it to the user.
   2. Write src/demos/${slug}/narration.ts and plan.ts from the storyboard.
-  3. Capture screens into public/demos/${slug}/screens (see docs/04-capture.md).
+  3. Capture screens into public/demos/${slug}/screens (see docs/05-capture.md).
   4. npm run voiceover -- --demo=${slug}   then   npm run stt-check -- --demo=${slug}
   5. npm run score -- plans/${slug}/score.json
   6. Register it in src/demos/index.ts (only after step 4, so its timings exist):

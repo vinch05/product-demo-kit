@@ -12,11 +12,13 @@ if (!email || !password) throw new Error('set CAPTURE_EMAIL and CAPTURE_PASSWORD
 const b = await chromium.launch();
 const ctx = await b.newContext({viewport: VIEWPORT, deviceScaleFactor: 2, ignoreHTTPSErrors: true});
 const p = await ctx.newPage();
-await p.goto(APP_URL + env('LOGIN_PATH', '/login'), {waitUntil: 'domcontentloaded', timeout: 180000});
+const loginPath = env('LOGIN_PATH', '/login');
+const successUrl = env('LOGIN_SUCCESS_URL');
+await p.goto(APP_URL + loginPath, {waitUntil: 'domcontentloaded', timeout: 180000});
 await p.locator(env('LOGIN_EMAIL_SELECTOR', 'input[type=email]')).fill(email);
 await p.locator(env('LOGIN_PASSWORD_SELECTOR', 'input[type=password]')).fill(password);
 await p.locator(env('LOGIN_SUBMIT_SELECTOR', 'button[type=submit]')).click();
-await p.waitForURL(new RegExp(env('LOGIN_SUCCESS_URL', '.')), {timeout: 180000});
+await p.waitForURL(successUrl ? new RegExp(successUrl) : (url) => !url.pathname.startsWith(loginPath), {timeout: 180000});
 await p.waitForTimeout(3000);
 mkdirSync(`${CAPTURE_DIR}sessions`, {recursive: true});
 await ctx.storageState({path: `${CAPTURE_DIR}sessions/${role}.json`});

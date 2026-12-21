@@ -12,3 +12,7 @@ assets/voice-raw
 assets/music-raw
 assets/sfx-raw
 plans/_reference
+src/demos/local.ts
+src/shorts/private
+plans/shorts-private
+public/shorts/private
