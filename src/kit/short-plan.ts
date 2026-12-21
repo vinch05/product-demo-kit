@@ -2,7 +2,7 @@ import type {IconName} from './icons';
 import type {Rect} from './screen';
 import type {Word} from './timeline';
 
-export type Look = {src: string; at?: number; focus: Rect; phoneFocus?: Rect; blurs?: readonly Rect[]};
+export type Look = {src: string; at?: number; focus: Rect; phoneFocus?: Rect; blurs?: readonly Rect[]; text?: string; accent?: string};
 
 export type Note = {icon: IconName; title: string; line?: string; color?: string; at?: number};
 
@@ -20,7 +20,7 @@ export type Beat = {seconds: number; text: string; accent?: string; say?: Say; h
   | {kind: 'stack'; notes: readonly Note[]}
   | {kind: 'line'}
   | {kind: 'payoff'; value: string; icon?: IconName}
-  | {kind: 'cta'; action: string; points?: readonly string[]}
+  | {kind: 'cta'; action: string; actionAt?: number; points?: readonly string[]}
 );
 
 export type Short = {

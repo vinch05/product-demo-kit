@@ -25,6 +25,7 @@ Drive everything from `useCurrentFrame()`. CSS transitions, `setTimeout` and `Ma
 - **Same screenshot, new area:** move the camera.
 - **New screenshot:** cut. Don't slide the camera while the screen swaps, because the viewer sees two pages at once.
 - Start slightly **zoomed in** and settle back. Starting zoomed out shows whatever is outside the crop, such as a dark page behind a dialog.
+- **Steps of one idea:** keep them in one `show` beat with several looks, each with its own `text`. The card stays put while the screen and headline change, which is calmer than a cut between beats.
 - After a click, change the screen 8–10 frames later, once the ripple has been seen.
 - The cursor arrives on the spoken word. It never waits around or crosses text on the way.
 

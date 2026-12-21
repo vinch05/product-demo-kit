@@ -7,12 +7,15 @@ import {beatFrames, shortFrames, speech} from '../src/kit/short-plan.ts';
 
 const USAGE = `usage:
   npm run short -- new <slug> "<Title>" [--screens=<demo slug>] [--brand="ACME"] [--private]
-  npm run short -- check|stills|render <slug>`;
+  npm run short -- check|stills|render <slug> [--size=phone|wide]`;
 const SIZES = [['Wide', 'wide'], ['Phone', 'phone']] as const;
 
 const [command, slug, title] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const flag = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 if (!['new', 'check', 'stills', 'render'].includes(command) || !/^[a-z0-9-]+$/.test(slug ?? '') || slug === 'index' || (command === 'new' && !title)) throw new Error(USAGE);
+
+const sizes = SIZES.filter(([, size]) => (flag('size') ?? size) === size);
+if (!sizes.length) throw new Error(USAGE);
 
 const run = (cmd: string, args: string[]) => {
   if (spawnSync(cmd, args, {stdio: 'inherit'}).status !== 0) throw new Error(`${cmd} ${args.join(' ')} failed`);
@@ -78,6 +81,7 @@ const check = (short: Short) => {
     if (beat.kind === 'cta' && /^(learn more|find out more|click here)\b/i.test(beat.action)) warnings.push(`${where}: "${beat.action}" is vague; name the action and where it is`);
     if ((beat.kind === 'show' || beat.kind === 'hook') && beat.note?.at !== undefined && beat.seconds - beat.note.at < 1.2) warnings.push(`${where}: the note at ${beat.note.at} s leaves under 1.2 s to read it`);
     if (beat.kind !== 'show') return;
+    for (const look of beat.looks) if (look.text && look.text.split(' ').length > 8) warnings.push(`${where}: "${look.text}" is over 8 words`);
     const marks = [beat.ring ?? []].flat() as Mark[];
     for (const [what, at] of [['click', beat.click?.at], ...marks.map((mark) => ['ring', mark.at] as const)] as const) if (at !== undefined && at > beat.seconds - 0.4) warnings.push(`${where}: the ${what} at ${at} s is too close to the cut`);
   });
@@ -99,7 +103,7 @@ const stills = async (short: Short) => {
     from += beatFrames(beat);
   });
   const serveUrl = await bundle({entryPoint: 'src/index.ts'});
-  for (const [suffix, size] of SIZES) {
+  for (const [suffix, size] of sizes) {
     const composition = await selectComposition({serveUrl, id: `${short.id}-${suffix}`});
     for (const [name, frame] of frames) {
       const output = `${out}/${size}-${name}.jpg`;
@@ -127,14 +131,14 @@ const writeSubtitles = (short: Short) => {
 
 const render = (short: Short) => {
   mkdirSync('out/shorts', {recursive: true});
-  for (const [suffix, size] of SIZES) {
+  for (const [suffix, size] of sizes) {
     const base = `out/shorts/${slug}-${size}`;
     run('npx', ['remotion', 'render', `${short.id}-${suffix}`, `${base}.mp4`, '--codec=h264', '--crf=18', '--pixel-format=yuv420p']);
     run('node', ['scripts/master.mts', `${base}.mp4`]);
     run('npx', ['remotion', 'still', `${short.id}-${suffix}`, `${base}-cover.png`, '--frame=0', '--log=error']);
   }
   if (short.voice) writeSubtitles(short);
-  console.log(`\nfinished out/shorts/${slug}-wide.mp4 (16:9) and out/shorts/${slug}-phone.mp4 (9:16)`);
+  console.log(`\nfinished ${sizes.map(([, size]) => `out/shorts/${slug}-${size}.mp4`).join(' and ')}`);
 };
 
 if (command === 'new') create();

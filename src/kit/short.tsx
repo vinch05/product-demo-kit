@@ -129,12 +129,19 @@ const ShowBeat: FC<{beat: Of<'show'>; screens: string}> = ({beat, screens}) => {
   const {phone, middle, text, card, label} = useLayout();
   const {looks, click, ring, note} = beat;
   const marks: readonly Mark[] = ring ? (Array.isArray(ring) ? ring : [ring as Mark]) : [];
+  const ringEnd = (mark: Mark, next?: Mark) => {
+    const swap = looks.find((look, i) => i > 0 && look.src !== looks[i - 1].src && (look.at ?? 0) > mark.at);
+    return Math.min(next ? sec(next.at) + 4 : Infinity, swap ? sec(swap.at ?? 0) : Infinity, beatFrames(beat) + 20);
+  };
   const grow = phone ? 1.12 : 1;
   const noteH = note ? (note.line ? NOTE_H : NOTE_H - 20) * grow : 0;
   const hang = note ? noteH * 0.55 : 0;
   const {k, x, y, width, height} = camera(looks, {width: card.width, height: card.height - hang}, phone, f);
   const tallest = Math.max(...looks.map((look) => frameFor((phone && look.phoneFocus) || look.focus, {width: card.width, height: card.height - hang}).height));
-  const words = fit(beat.text, text, phone ? 116 : 104);
+  const headlines = [{at: 0, text: beat.text, accent: beat.accent}, ...looks.flatMap((look) => (look.text ? [{at: look.at ?? 0, text: look.text, accent: look.accent}] : []))];
+  const fits = headlines.map((line) => fit(line.text, text, phone ? 116 : 104));
+  const size = Math.min(...fits.map((line) => line.size));
+  const words = {size, height: Math.max(...headlines.map((line) => fit(line.text, text, size).height))};
   const gap = phone ? 44 : 0;
   const total = phone ? words.height + gap + tallest + hang : height + hang;
   const top = middle - total / 2 + (phone ? words.height + gap : 0);
@@ -143,12 +150,21 @@ const ShowBeat: FC<{beat: Of<'show'>; screens: string}> = ({beat, screens}) => {
   const enter = ease(f, 0, 14);
   const drift = 1 + (f / beatFrames(beat)) * 0.012;
   const clickAt = click ? sec(click.at) : 0;
+  const clickEnd = Math.min(...looks.map((look) => sec(look.at ?? 0)).filter((at) => at > clickAt), Infinity);
   const travel = interpolate(f, [clickAt - 16, clickAt], [0, 1], {...clamp, easing: inOut});
   const press = interpolate(f, [clickAt - 3, clickAt, clickAt + 6], [0, 1, 0], clamp);
   const ripple = interpolate(f, [clickAt, clickAt + 16], [0, 1], clamp);
   return (
     <AbsoluteFill>
-      <Headline text={beat.text} accent={beat.accent} box={textBox} max={phone ? 116 : 104} middle />
+      {headlines.map((line, i) => {
+        const from = sec(line.at);
+        const until = headlines[i + 1] ? sec(headlines[i + 1].at) : beatFrames(beat);
+        return until > from ? (
+          <Sequence key={i} name={line.text} from={from} durationInFrames={until - from}>
+            <Headline text={line.text} accent={line.accent} box={textBox} max={size} middle />
+          </Sequence>
+        ) : null;
+      })}
       <div style={{position: 'absolute', left, top, width, height, borderRadius: 30, overflow: 'hidden', background: c.paper, boxShadow: '0 50px 110px rgba(0,0,0,0.55), 0 0 0 2px rgba(143,182,255,0.35)', transform: `perspective(2400px) translateY(${(1 - enter) * 120}px) rotateX(${(1 - enter) * 12}deg) scale(${mix(0.94, 1, enter) * drift})`}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: SW, height: SH, transformOrigin: '0 0', transform: `translate(${width / 2}px, ${height / 2}px) scale(${k}) translate(${-x}px, ${-y}px)`}}>
           {looks.map((look, i) => {
@@ -163,10 +179,10 @@ const ShowBeat: FC<{beat: Of<'show'>; screens: string}> = ({beat, screens}) => {
             );
           })}
           {marks.map((mark, i) => (
-            <RingBox key={i} ring={{from: sec(mark.at), to: marks[i + 1] ? sec(marks[i + 1].at) + 4 : beatFrames(beat) + 20, r: mark.r, label: mark.label, side: mark.side, color: mark.color, dim: false}} f={f} z={k / label} />
+            <RingBox key={i} ring={{from: sec(mark.at), to: ringEnd(mark, marks[i + 1]), r: mark.r, label: mark.label, side: mark.side, color: mark.color, dim: false}} f={f} z={k / label} />
           ))}
-          {click && f >= clickAt && ripple < 1 && <div style={{position: 'absolute', left: click.x - 40, top: click.y - 40, width: 80, height: 80, borderRadius: 40, border: `4px solid ${c.blueBright}`, background: 'rgba(47,124,246,0.22)', transform: `scale(${mix(0.3, 1.4, ripple)})`, opacity: 1 - ripple}} />}
-          {click && f >= clickAt - 16 && (
+          {click && f >= clickAt && f < clickEnd && ripple < 1 && <div style={{position: 'absolute', left: click.x - 40, top: click.y - 40, width: 80, height: 80, borderRadius: 40, border: `4px solid ${c.blueBright}`, background: 'rgba(47,124,246,0.22)', transform: `scale(${mix(0.3, 1.4, ripple)})`, opacity: 1 - ripple}} />}
+          {click && f >= clickAt - 16 && f < clickEnd && (
             <div style={{position: 'absolute', left: click.x + (1 - travel) * 150, top: click.y + (1 - travel) * 130, opacity: interpolate(f, [clickAt + 14, clickAt + 22], [1, 0], clamp)}}>
               <Pointer press={press} scale={(label * 1.2) / k} />
             </div>
@@ -261,9 +277,9 @@ const RevealBeat: FC<{beat: Of<'reveal'>; screens: string}> = ({beat, screens}) 
   const {phone} = useLayout();
   const rise = ease(f, 0, 24);
   const focus = (phone && beat.phoneFocus) || beat.focus;
-  const cardW = phone ? 940 : 1500;
-  const k = cardW / focus[2];
   const top = phone ? 640 : 350;
+  const cardW = Math.min(phone ? 940 : 1500, ((phone ? 860 : height - top - 70) * focus[2]) / focus[3]);
+  const k = cardW / focus[2];
   const src = staticFile(`${screens}/${beat.shot}.jpg`);
   return (
     <AbsoluteFill>
@@ -341,8 +357,9 @@ const PayoffBeat: FC<{beat: Of<'payoff'>}> = ({beat}) => {
 const CtaBeat: FC<{beat: Of<'cta'>; brand: Short['brand']}> = ({beat, brand}) => {
   const f = useCurrentFrame();
   const {phone, middle, center} = useLayout();
-  const button = pop(f, 14);
-  const pulse = 1 + Math.max(0, Math.sin((f - 24) / 7)) * 0.03;
+  const buttonAt = beat.actionAt === undefined ? 14 : sec(beat.actionAt);
+  const button = pop(f, buttonAt);
+  const pulse = 1 + (f < buttonAt + 12 ? 0 : Math.max(0, Math.sin((f - buttonAt - 12) / 9)) * 0.025);
   const points = beat.points ?? [];
   const max = phone ? 136 : 140;
   const words = fit(beat.text, center, max);
@@ -376,7 +393,7 @@ const Cut: FC<{first: boolean; last: boolean; frames: number; children: ReactNod
   const f = useCurrentFrame();
   const enter = first ? 1 : ease(f, 0, 8);
   const exit = last ? 0 : interpolate(f, [frames - 4, frames], [0, 1], clamp);
-  return <AbsoluteFill style={{opacity: Math.min(enter * 2, 1 - exit), transform: `translateX(${(1 - enter) * 120 - exit * 90}px)`}}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{opacity: Math.min(enter * 2, 1 - exit), transform: `translateY(${exit * -50}px)`}}>{children}</AbsoluteFill>;
 };
 
 const sounds = (beat: Beat, first: boolean): [string, number, number][] => {
@@ -387,7 +404,7 @@ const sounds = (beat: Beat, first: boolean): [string, number, number][] => {
   if (beat.kind === 'stack') beat.notes.forEach((note) => list.push([SFX.soft, sec(note.at ?? 0.5), 0.45]));
   beat.hits?.forEach((hit) => list.push([SFX[hit.sound], sec(hit.at), hit.volume ?? 0.5]));
   if (beat.kind === 'payoff') list.push([SFX.ding, 3, 0.4]);
-  if (beat.kind === 'cta') list.push([SFX.soft, 14, 0.4]);
+  if (beat.kind === 'cta') list.push([SFX.soft, beat.actionAt === undefined ? 14 : sec(beat.actionAt), 0.4]);
   return list;
 };
 
@@ -401,7 +418,7 @@ export const ShortVideo: FC<{short: Short}> = ({short}) => {
   const musicAt = (f: number) => {
     const near = lines.reduce((best, {from, to}) => Math.min(best, Math.max(sec(from) - f, f - sec(to), 0)), Infinity);
     const level = lines.length ? interpolate(near, [0, 10], [under, open], clamp) : 0.6;
-    return level * interpolate(f, [0, 4, total - 24, total - 1], [0, 1, 1, 0], clamp);
+    return level * interpolate(f, [0, 4, total - (lines.length ? 48 : 24), total - 1], [0, 1, 1, 0], clamp);
   };
   const starts = beats.map((_, i) => beats.slice(0, i).reduce((sum, b) => sum + beatFrames(b), 0));
   const pillEnd = beats.at(-1)?.kind === 'cta' ? starts.at(-1)! : total;

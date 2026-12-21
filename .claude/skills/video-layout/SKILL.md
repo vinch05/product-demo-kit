@@ -26,6 +26,7 @@ Text, card and note are centered as one group. Statements, payoffs and the end c
 - **Overlap on purpose.** A note sits across the bottom-left corner of the card. It may cover empty space, never a number or a ring.
 - **No orphans.** If one short word falls onto its own line, shorten or reword the text.
 - **Notes stay on one row** per line. If a title wraps, cut it to about 20 characters.
+- **Keep it uncluttered:** at most one ring at a time, and one or two notes in the whole video. If the headline already says it, drop the note.
 - **Vary the frames:** a screen, a statement, a list, a screen. Four product cards in a row feel like slides.
 
 ## Safe areas on a phone

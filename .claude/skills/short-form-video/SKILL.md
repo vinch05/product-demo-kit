@@ -56,9 +56,9 @@ A short is a list of beats. Every beat has `seconds`, `text`, and optional `acce
 | `reveal` | The feature's name over one large product screen. Use it once. | `shot`, `focus`, `phoneFocus`, `blurs` |
 | `show` | A headline beside a product screen | `looks`, `ring` (one or a list), `click`, `note` |
 | `payoff` | A few huge words or one number | `value`, `icon` |
-| `cta` | Logo, feature name, one action | `action`, `points` (up to three short recaps) |
+| `cta` | Logo, feature name, one action | `action`, `actionAt` (when the button appears), `points` (up to three short recaps) |
 
-- A look is `{src, focus, phoneFocus, blurs, at}`. Areas are `[x, y, width, height]` in the 1600×876 screenshot space. Add a second look with `at` to change screens inside a beat.
+- A look is `{src, focus, phoneFocus, blurs, at}`. Areas are `[x, y, width, height]` in the 1600×876 screenshot space. Add a second look with `at` to change screens inside a beat, and give it `text` and `accent` to change the headline too.
 - `src` is a screen name, or a path under `public/` if it contains a slash.
 - All `at` times are seconds from the start of the beat.
 
@@ -67,3 +67,5 @@ npm run short -- check <slug>    # lengths, reading time, missing or outdated fi
 npm run short -- stills <slug>   # every beat, both sizes
 npm run short -- render <slug>   # both videos, covers and captions in out/shorts/
 ```
+
+Add `--size=phone` or `--size=wide` to `stills` or `render` for one size. While the story is still changing, work in one size, get it approved, then render the other and check its crops.

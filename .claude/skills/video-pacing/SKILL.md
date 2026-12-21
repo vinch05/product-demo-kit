@@ -15,6 +15,10 @@ Lock things in this order: script, voice, beat lengths, music. Each depends on t
 - Something changes at least every 1.5–2 s in a promo. A demo can hold a screen for 2–3 s.
 - A note or ring needs at least 1.2 s on screen before the cut. A click needs 0.4 s, or about 0.8 s if the result matters.
 
+## Ending
+
+The call to action is the line people rush. Leave about 1 s after the payoff line, 0.5 s before the action, and at least 1.2 s after the last word. Bring the button in on its word with `actionAt`. If you're short of time, trim an earlier hold, not the ending.
+
 ## Sync to the voice
 
 Never type in a time you can get from the words:
